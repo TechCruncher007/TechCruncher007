@@ -3,7 +3,7 @@ name: TargetShine Website Health Monitor
 on:
   schedule:
     # Lightweight application availability checks.
-    - cron: "*/10 * * * *"
+    - cron: "*/5 * * * *"
     # Page, sitemap, robots, DNS and TCP checks.
     - cron: "17,47 * * * *"
     # TLS and IP-family checks.
@@ -234,8 +234,8 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   application-availability:
-    name: 10-minute application availability
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '*/10 * * * *' }}
+    name: 5-minute application availability
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '*/5 * * * *' }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
 
@@ -247,8 +247,24 @@ jobs:
             url: https://targetshine.com/
             expected_path: /
           - name: LinkedIn Assistance Page
-            url: https://targetshine.com/linkedinassistance
+            url: https://www.targetshine.com/linkedinassistance
             expected_path: /linkedinassistance
+          - name: TargetShine LinkedIn Company Page
+            url: https://www.linkedin.com/company/targetshine
+            expected_path: /company/targetshine
+          - name: TargetShine Instagram Profile
+            url: https://www.instagram.com/targetshineofficial
+            expected_path: /accounts/login
+            rate_limit_warning: true
+          - name: TargetShine YouTube Channel
+            url: https://www.youtube.com/@ShineMyProfilelByTargetShine
+            expected_path: /@ShineMyProfilelByTargetShine
+          - name: LinkedIn Admin Login Redirect
+            url: https://www.linkedin.com/company/106706070/admin/dashboard/
+            expected_path: /uas/login
+          - name: TargetShine Facebook Page
+            url: "https://www.facebook.com/people/TargetShine-Resume-LinkedIn-Makeover-Experts/61584483543575/?rdid=lGkY3gp7y6YPp2ZR&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1DTcypdLc1"
+            expected_path: /people/TargetShine-Resume-LinkedIn-Makeover-Experts/61584483543575
 
     steps:
       - name: Check ${{ matrix.name }}
@@ -256,6 +272,7 @@ jobs:
           URL: ${{ matrix.url }}
           PAGE_NAME: ${{ matrix.name }}
           EXPECTED_PATH: ${{ matrix.expected_path }}
+          RATE_LIMIT_WARNING: ${{ matrix.rate_limit_warning || false }}
         shell: bash
         run: |
           set -euo pipefail
@@ -289,6 +306,18 @@ jobs:
               final_path=${final_path:-/}
               final_path=${final_path%/}
               [[ -n "$final_path" ]] || final_path=/
+
+              if [[ "$RATE_LIMIT_WARNING" == "true" && "$http_status" == "429" ]]; then
+                echo "::warning title=Instagram profile rate-limited::Instagram returned HTTP 429; profile availability could not be verified."
+                {
+                  echo "### ⚠️ $PAGE_NAME"
+                  echo "- URL: $URL"
+                  echo "- Result: Instagram rate-limited the unauthenticated check (HTTP 429)."
+                  echo "- Final URL: $final_url"
+                  echo "- Profile availability could not be verified."
+                } >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
 
               if [[ "$http_status" == "200" && "$final_path" == "$EXPECTED_PATH" && "${content_type,,}" == text/html* ]]; then
                 check_passed=true
