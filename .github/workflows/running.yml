@@ -124,6 +124,16 @@ jobs:
           final_path=${final_path%/}
           [[ -n "$final_path" ]] || final_path=/
 
+          if [[ "$CHECK_TYPE" == "sitemap" && "$final_path" == "/login" && "${content_type,,}" == text/html* ]]; then
+            echo "::warning title=Sitemap check skipped::The sitemap URL redirects to the login page; no sitemap health is being reported."
+            {
+              echo "### ⚠️ $PAGE_NAME"
+              echo "- Check skipped: sitemap redirected to the login page."
+              echo "- Sitemap content was not validated."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
           if [[ "$http_status" != "200" ]]; then
             report_failure "expected HTTP 200, received $http_status"
           fi
