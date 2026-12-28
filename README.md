@@ -37,6 +37,38 @@
 
 ---
 
+<div align="center">
+
+# 👋 Welcome to My Engineering World
+
+### I Build. I Architect. I Innovate.
+
+<a href="https://www.linkedin.com/in/vaibhav-gupta-innovation">
+  <img src="https://img.shields.io/badge/💼_For_Recruiters-Explore_My_Profile-0A66C2?style=for-the-badge" alt="Recruiters: explore my profile">
+</a>
+<a href="https://www.targetshine.com">
+  <img src="https://img.shields.io/badge/🚀_For_Businesses-Explore_TargetShine-0AA8A7?style=for-the-badge" alt="Businesses: explore TargetShine">
+</a>
+<a href="https://github.com/TechCruncher007?tab=repositories">
+  <img src="https://img.shields.io/badge/💻_For_Developers-Explore_Projects-181717?style=for-the-badge" alt="Developers: explore my projects">
+</a>
+
+</div>
+
+## 🧭 Explore My Profile
+
+| Section | Explore |
+|---|---|
+| 👨‍💻 About Me | [My Journey](#-about-me) |
+| 🧰 Skills | [Technology Stack](#-skills--technology) |
+| 🏗️ Architecture | [Engineering Focus](#️-engineering-focus) |
+| 🚀 Products | [TargetShine](#-targetshine-technology) |
+| 📊 Activity | [GitHub Activity](#-github-activity) |
+| 🤝 Connect | [Contact Me](#-connect--collaborate) |
+| ☕ Support | [Buy Me a Coffee](#-support-my-work) |
+
+---
+
 ## 👋 About Me
 
 I am a technology leader and hands-on engineering professional with **15+ years of experience** designing, modernising and delivering enterprise software. My work spans the full engineering lifecycle—from discovery and solution architecture to implementation, cloud deployment, operational readiness and continuous improvement.
@@ -49,16 +81,103 @@ I work across **Microsoft technologies, modern full-stack ecosystems, cloud plat
 - 🧠 **AI Engineering:** Generative AI, LLMs, RAG, AI agents and emerging agentic application patterns.
 - 🚀 **Leadership:** Technical direction, mentoring, engineering standards and end-to-end delivery.
 
-## 🌐 TargetShine Technology
+## 🧠 Explore My Engineering Expertise
+
+<details>
+  <summary>🏛️ Enterprise & Solution Architecture</summary>
+
+- Enterprise architecture
+- Domain-driven design
+- Microservices architecture
+- Distributed systems
+- API gateways
+- Event-driven architecture
+- System design
+- Application modernisation
+
+</details>
+
+<details>
+  <summary>☁️ Cloud & DevOps Engineering</summary>
+
+- Microsoft Azure and AWS
+- Azure Kubernetes Service and Amazon EKS
+- Docker and Kubernetes
+- Terraform
+- CI/CD
+- Cloud-native architecture
+
+</details>
+
+<details>
+  <summary>🤖 Artificial Intelligence & Generative AI</summary>
+
+- Large language models
+- Retrieval-augmented generation
+- AI agents
+- LangChain and LangGraph
+- Model Context Protocol
+- AI application integration
+- Agentic workflows
+
+</details>
+
+<details>
+  <summary>💻 Full-Stack Engineering</summary>
+
+- C# and .NET
+- ASP.NET Core
+- Angular, React and Next.js
+- Node.js
+- JavaScript and TypeScript
+- Python
+
+</details>
+
+## 🏗️ Engineering Focus
+
+- Designing resilient, secure and observable enterprise platforms.
+- Building maintainable APIs and service-oriented architectures.
+- Modernising legacy applications and improving engineering workflows.
+- Applying cloud-native patterns with an emphasis on reliability and cost awareness.
+- Evaluating AI capabilities and integrating them where they create measurable business value.
+
+<details>
+  <summary><strong>🔍 Explore my architecture interests</strong></summary>
+
+- Domain-driven design and service boundaries
+- API design, integration patterns and identity
+- Event-driven systems and distributed messaging
+- Cloud architecture, containers and orchestration
+- Application security, observability and performance
+- LLM application patterns, RAG and AI agents
+
+</details>
+
+## 🚀 TargetShine Technology
 
 <div align="center">
 
-### Engineering ideas into dependable digital products.
+### Turning Ideas Into Intelligent Digital Experiences
+
+Software Engineering | Cloud Solutions | AI Innovation
 
 **TargetShine Technology** is my technology venture focused on software engineering, cloud solutions and AI-enabled digital experiences.
 
 <a href="https://targetshine.com">
-  <img src="https://img.shields.io/badge/Explore-TargetShine%20Technology-0AA8A7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Explore TargetShine Technology">
+  <img src="https://img.shields.io/badge/EXPLORE_TARGETSHINE-0AA8A7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Explore TargetShine">
+</a>
+<a href="https://www.targetshine.com/resumeassistance">
+  <img src="https://img.shields.io/badge/Resume_Assistance-0078D4?style=for-the-badge" alt="Resume Assistance">
+</a>
+<a href="https://www.targetshine.com/linkedinassistance">
+  <img src="https://img.shields.io/badge/LinkedIn_Optimization-0A66C2?style=for-the-badge" alt="LinkedIn Optimization">
+</a>
+<a href="https://www.targetshine.com/careerconsultation">
+  <img src="https://img.shields.io/badge/Career_Consultation-0AA8A7?style=for-the-badge" alt="Career Consultation">
+</a>
+<a href="https://www.targetshine.com/resume-genie">
+  <img src="https://img.shields.io/badge/Resume_Genie-6C63FF?style=for-the-badge" alt="Resume Genie">
 </a>
 
 </div>
@@ -75,6 +194,27 @@ I work across **Microsoft technologies, modern full-stack ecosystems, cloud plat
 | **Technical Advisory** | Architecture reviews, engineering guidance, technology evaluation and delivery planning |
 
 *These are areas of focus and service capabilities; specific engagements, case studies and client outcomes will be added when approved and verifiable.*
+
+---
+
+## 🚀 Featured Engineering Projects
+
+The ideas below are **proposed portfolio concepts, not claims of completed or currently published products**. Repository links will be added when the projects are available.
+
+### 1. Enterprise Architecture Blueprint
+Reference patterns for enterprise architecture, microservices, API gateways and distributed systems.
+
+### 2. AI Resume Intelligence
+A proposed AI-assisted experience for resume analysis, optimization and career insights.
+
+### 3. Cloud-Native Application Platform
+A reference application platform exploring .NET, Docker, Kubernetes and Azure or AWS.
+
+### 4. AI Knowledge Assistant
+A knowledge-retrieval concept exploring RAG, language models and AI agents.
+
+### 5. Market Intelligence Platform
+A proposed platform for financial data integrations, analytics, dashboards and market insights.
 
 ---
 
@@ -129,42 +269,26 @@ I work across **Microsoft technologies, modern full-stack ecosystems, cloud plat
 
 ---
 
-## 🏗️ Engineering Focus
+## 🔥 Currently Exploring
 
-- Designing resilient, secure and observable enterprise platforms.
-- Building maintainable APIs and service-oriented architectures.
-- Modernising legacy applications and improving engineering workflows.
-- Applying cloud-native patterns with an emphasis on reliability and cost awareness.
-- Evaluating AI capabilities and integrating them where they create measurable business value.
-
-<details>
-  <summary><strong>🔍 Explore my architecture interests</strong></summary>
-
-  - Domain-driven design and service boundaries
-  - API design, integration patterns and identity
-  - Event-driven systems and distributed messaging
-  - Cloud architecture, containers and orchestration
-  - Application security, observability and performance
-  - LLM application patterns, RAG and AI agents
-
-</details>
-
-<details>
-  <summary><strong>🧪 What I'm exploring</strong></summary>
-
-  - Practical Generative AI and LLM application patterns
-  - Retrieval-augmented generation and knowledge assistants
-  - Agentic workflows and Model Context Protocol (MCP)
-  - Cloud-native application patterns and platform engineering
-  - Developer productivity and engineering automation
-
-</details>
+| Innovation | Focus |
+|---|---|
+| Generative AI | Enterprise AI integration |
+| AI agents | Agentic workflows and practical automation |
+| Model Context Protocol | Connecting AI applications with external tools |
+| Cloud architecture | Scalable, resilient distributed platforms |
+| Engineering productivity | AI-assisted software development |
+| TargetShine | Career technology and digital products |
 
 ---
 
 ## 📊 GitHub Activity
 
 <div align="center">
+
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=TechCruncher007&theme=github-compact&hide_border=true" width="100%" alt="GitHub contribution graph">
+
+<br/><br/>
 
 <img src="./profile/stats.svg" width="48%" alt="Vaibhav's GitHub statistics">
 <img src="./profile/top-langs.svg" width="48%" alt="Most used GitHub languages">
@@ -207,18 +331,20 @@ I'm open to meaningful conversations about enterprise engineering, solution arch
 
 ## ☕ Support My Work
 
-If my open-source work, technical experiments or shared knowledge have been useful to you, you can support my journey with a coffee. Your encouragement helps me keep learning, building and sharing.
-
 <div align="center">
 
+# ☕ Enjoyed Exploring My Work?
+
+### Your coffee fuels my next innovation!
+
+If you enjoy my technical experiments, open-source projects or engineering insights, consider supporting my journey.
+
 <a href="https://buymeacoffee.com/vaibhav.gupta.innovation">
-  <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" height="60" alt="Buy Vaibhav a coffee">
+  <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" height="65" alt="Buy Vaibhav a Coffee">
 </a>
 
-<br/><br/>
+<br><br>
 
-**Every coffee fuels another idea. Thank you for your support!**
-
-### Build · Learn · Share · Innovate
+**Thank you for supporting independent innovation! ❤️**
 
 </div>
