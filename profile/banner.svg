@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="360" viewBox="0 0 1440 360" role="img" aria-labelledby="title description">
+  <title id="title">Vaibhav Gupta - Technology Leader</title>
+  <desc id="description">Technology Leader, Principal Full-Stack Engineer and AI Engineering Leader. Architecting enterprise platforms, building cloud-native solutions and engineering the future with AI.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#081525"/>
+      <stop offset="0.62" stop-color="#10243a"/>
+      <stop offset="1" stop-color="#153449"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0AA8A7"/>
+      <stop offset="1" stop-color="#68D7C8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(1170 135) rotate(90) scale(220 320)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0AA8A7" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#0AA8A7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1440" height="360" rx="26" fill="url(#background)"/>
+  <rect width="1440" height="360" rx="26" fill="url(#glow)"/>
+  <path d="M900 0v360M990 0v360M1080 0v360M1170 0v360M1260 0v360M1350 0v360M900 60h540M900 150h540M900 240h540M900 330h540" stroke="#9CC8D0" stroke-opacity="0.08"/>
+  <path d="M870 280h120l60-65h120l65-65h140" fill="none" stroke="url(#accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+  <circle cx="990" cy="280" r="6" fill="#F29D49"/>
+  <circle cx="1050" cy="215" r="6" fill="#0AA8A7"/>
+  <circle cx="1170" cy="215" r="6" fill="#F29D49"/>
+  <circle cx="1235" cy="150" r="6" fill="#0AA8A7"/>
+  <circle cx="1375" cy="150" r="6" fill="#F29D49"/>
+  <rect x="1018" y="76" width="116" height="34" rx="17" fill="#0AA8A7" fill-opacity="0.16" stroke="#0AA8A7" stroke-opacity="0.55"/>
+  <text x="1076" y="99" text-anchor="middle" fill="#B7F1E7" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">ENGINEERING</text>
+  <rect x="1150" y="76" width="90" height="34" rx="17" fill="#F29D49" fill-opacity="0.13" stroke="#F29D49" stroke-opacity="0.55"/>
+  <text x="1195" y="99" text-anchor="middle" fill="#FFD4A8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">CLOUD</text>
+  <rect x="1256" y="76" width="80" height="34" rx="17" fill="#0AA8A7" fill-opacity="0.16" stroke="#0AA8A7" stroke-opacity="0.55"/>
+  <text x="1296" y="99" text-anchor="middle" fill="#B7F1E7" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">AI</text>
+  <rect x="74" y="62" width="7" height="215" rx="3.5" fill="url(#accent)"/>
+  <text x="112" y="127" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="1">VAIBHAV GUPTA</text>
+  <text x="114" y="174" fill="#BDECE6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="1">TECHNOLOGY LEADER  |  PRINCIPAL FULL-STACK ENGINEER</text>
+  <text x="114" y="205" fill="#BDECE6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="1">AI ENGINEERING LEADER  |  FOUNDER, TARGETSHINE TECHNOLOGY</text>
+  <text x="114" y="254" fill="#E5EDF3" font-family="Segoe UI, Arial, sans-serif" font-size="17">Architecting enterprise platforms. Building cloud-native solutions.</text>
+  <text x="114" y="282" fill="#E5EDF3" font-family="Segoe UI, Arial, sans-serif" font-size="17">Engineering the future with AI.</text>
+</svg>

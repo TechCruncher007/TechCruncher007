@@ -1,15 +1,14 @@
 <div align="center">
 
-<h1>
-  VAIBHAV GUPTA
-  <a href="https://buymeacoffee.com/vaibhav.gupta.innovation">
-    <img src="https://img.shields.io/badge/☕_Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" height="28" alt="Buy Me a Coffee">
-  </a>
-</h1>
+<img src="./profile/banner.svg" width="100%" alt="Vaibhav Gupta, Technology Leader, Principal Full-Stack Engineer, AI Engineering Leader and Founder of TargetShine Technology">
 
-### Technology Leader · Principal Full Stack Engineer · Solution Architect · AI Engineering Leader
+<br/><br/>
 
-**15+ years building enterprise platforms, cloud-native systems and intelligent software experiences.**
+<a href="https://buymeacoffee.com/vaibhav.gupta.innovation">
+  <img src="https://img.shields.io/badge/☕_Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" height="28" alt="Buy Me a Coffee">
+</a>
+
+**Founder & Technology Lead, TargetShine Technology · 14+ years building enterprise platforms, cloud-native systems and intelligent digital products.**
 
 <a href="https://www.linkedin.com/in/vaibhav-gupta-innovation">
   <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn">
@@ -61,7 +60,8 @@
 |---|---|
 | 👨‍💻 About Me | [My Journey](#-about-me) |
 | 🧰 Skills | [Technology Stack](#-skills--technology) |
-| 🏗️ Architecture | [Engineering Focus](#️-engineering-focus) |
+| 🏗️ Architecture | [Capability Map](#️-engineering-focus) |
+| 🚀 Featured Work | [Engineering Portfolio](#-featured-engineering-work) |
 | 🚀 Products | [TargetShine](#-targetshine-technology) |
 | 📊 Activity | [GitHub Activity](#-github-activity) |
 | 🤝 Connect | [Contact Me](#-connect--collaborate) |
@@ -71,98 +71,163 @@
 
 ## 👋 About Me
 
-I am a technology leader and hands-on engineering professional with **15+ years of experience** designing, modernising and delivering enterprise software. My work spans the full engineering lifecycle—from discovery and solution architecture to implementation, cloud deployment, operational readiness and continuous improvement.
+I am a hands-on engineering leader and **Founder & Technology Lead at TargetShine Technology**, with **14+ years of experience** taking enterprise software from requirements and architecture through implementation, cloud deployment and production support.
 
-I work across **Microsoft technologies, modern full-stack ecosystems, cloud platforms, distributed systems and applied AI**. I enjoy translating complex business problems into secure, scalable and maintainable solutions while helping engineering teams improve delivery quality and technical decision-making.
+My background spans **financial services and banking, wealth and investment management, trading and corporate actions, retail, supply chain, semiconductor manufacturing and HR systems**. I focus on turning complex business needs into secure, maintainable systems with clear architecture and reliable delivery.
 
-- 🏛️ **Architecture:** Enterprise architecture, solution design, API strategy, microservices and distributed systems.
-- 💻 **Engineering:** Full-stack application development, platform modernisation, integration and performance.
-- ☁️ **Cloud & Platform:** Microsoft Azure, AWS, containers, Kubernetes and CI/CD.
-- 🧠 **AI Engineering:** Generative AI, LLMs, RAG, AI agents and emerging agentic application patterns.
-- 🚀 **Leadership:** Technical direction, mentoring, engineering standards and end-to-end delivery.
+- 🏛️ **Architecture:** Enterprise and solution design, Clean Architecture, domain-driven design, microservices and event-driven systems.
+- 💻 **Engineering:** Full-stack .NET development, modern web applications, APIs, integrations and application modernisation.
+- ☁️ **Cloud & delivery:** Azure and AWS, serverless workloads, containers, CI/CD, observability and production readiness.
+- 🧠 **Applied AI:** LLM integrations, RAG, AI agents, MCP and AI-assisted engineering workflows.
+- 🚀 **Leadership:** Technical direction, mentoring, cross-functional delivery and engineering quality.
 
 ## 🧠 Explore My Engineering Expertise
 
 <details>
   <summary>🏛️ Enterprise & Solution Architecture</summary>
 
-- Enterprise architecture
-- Domain-driven design
-- Microservices architecture
-- Distributed systems
-- API gateways
-- Event-driven architecture
-- System design
-- Application modernisation
+- Solution and system design; N-tier and Clean Architecture
+- Domain-driven design, bounded contexts and service boundaries
+- SOLID principles and GoF design patterns
+- Microservices, distributed systems and event-driven architecture
+- REST APIs, API gateways and enterprise integration
+- Serverless and asynchronous processing patterns
+- Application modernisation and technical roadmaps
 
 </details>
 
 <details>
   <summary>☁️ Cloud & DevOps Engineering</summary>
 
-- Microsoft Azure and AWS
-- Azure Kubernetes Service and Amazon EKS
-- Docker and Kubernetes
-- Terraform
-- CI/CD
-- Cloud-native architecture
+- **Azure:** App Services, Functions, Blob Storage, Azure SQL, Key Vault, identity and Azure DevOps
+- **AWS:** Lambda, API Gateway, S3, DynamoDB and Step Functions
+- Cloud-native, high-availability and serverless design
+- Docker, Kubernetes, AKS, EKS and infrastructure automation
+- CI/CD pipelines, release automation and environment configuration
+- Monitoring, logging and production troubleshooting
 
 </details>
 
 <details>
   <summary>🤖 Artificial Intelligence & Generative AI</summary>
 
-- Large language models
-- Retrieval-augmented generation
-- AI agents
-- LangChain and LangGraph
-- Model Context Protocol
-- AI application integration
-- Agentic workflows
+- LLM application integration and prompt engineering
+- Retrieval-augmented generation (RAG) and knowledge assistants
+- AI agents, tool use and agentic workflows
+- Model Context Protocol (MCP)
+- OpenAI API, LangChain, LangGraph and AI-assisted development workflows
+- Practical evaluation of AI capabilities for product and engineering use cases
 
 </details>
 
 <details>
   <summary>💻 Full-Stack Engineering</summary>
 
-- C# and .NET
-- ASP.NET Core
-- Angular, React and Next.js
-- Node.js
-- JavaScript and TypeScript
-- Python
+- **Backend:** C#, .NET / .NET Core, ASP.NET Core, Web API, MVC, WCF, Entity Framework, LINQ, Node.js, Java and Python
+- **Frontend:** Angular, React, Next.js, JavaScript, TypeScript, HTML and CSS
+- **Angular ecosystem:** RxJS, Reactive Forms, NgRx / Redux and state management
+- **API & integration:** REST, GraphQL, middleware and service integrations
+- **Testing:** Jasmine, Karma and automated test practices
 
 </details>
 
 ## 🏗️ Engineering Focus
 
-- Designing resilient, secure and observable enterprise platforms.
-- Building maintainable APIs and service-oriented architectures.
-- Modernising legacy applications and improving engineering workflows.
-- Applying cloud-native patterns with an emphasis on reliability and cost awareness.
-- Evaluating AI capabilities and integrating them where they create measurable business value.
+- Architecting secure, resilient and observable enterprise platforms.
+- Defining service boundaries, API contracts and integration patterns for distributed systems.
+- Improving reliability through automated testing, monitoring, logging and production readiness.
+- Modernising legacy applications while balancing delivery risk, maintainability and performance.
+- Applying cloud-native patterns with attention to scalability, availability and cost.
+- Integrating AI where it solves a real product or engineering problem.
 
 <details>
   <summary><strong>🔍 Explore my architecture interests</strong></summary>
 
 - Domain-driven design and service boundaries
-- API design, integration patterns and identity
+- API design, integration patterns, identity and access control
 - Event-driven systems and distributed messaging
-- Cloud architecture, containers and orchestration
+- Cloud architecture, serverless, containers and orchestration
 - Application security, observability and performance
 - LLM application patterns, RAG and AI agents
 
 </details>
 
+### Architecture Capability Map
+
+| Engineering domain | Capability areas |
+|---|---|
+| **Enterprise architecture** | Solution design, domain-driven design, Clean Architecture |
+| **Backend engineering** | .NET, C#, Node.js, Java, API design |
+| **Frontend engineering** | Angular, React, Next.js, TypeScript |
+| **Cloud engineering** | Microsoft Azure, AWS, Kubernetes, serverless |
+| **Distributed systems** | Microservices, event-driven architecture, messaging |
+| **AI engineering** | LLMs, RAG, AI agents, MCP |
+| **Engineering leadership** | Technical strategy, mentoring, delivery and engineering quality |
+
+<div align="center">
+
+<img src="./profile/architecture.svg" width="100%" alt="Conceptual enterprise engineering architecture capability map">
+
+</div>
+
+> This is a conceptual reference model showing areas of expertise, not a diagram of one deployed production system.
+
+## 🧰 Skills & Technology
+
+| Area | Technologies & practices |
+|---|---|
+| **Languages** | C#, Java, JavaScript (ES6+), TypeScript, Python, SQL |
+| **.NET & backend** | .NET / .NET Core, ASP.NET Core, ASP.NET MVC, Web API, WCF, Entity Framework, LINQ, Node.js |
+| **Frontend** | Angular, React, Next.js, RxJS, Reactive Forms, NgRx / Redux, GraphQL, HTML, CSS |
+| **Architecture & integration** | Clean Architecture, DDD, SOLID, GoF patterns, microservices, REST, API gateways, event-driven and distributed systems |
+| **Cloud & containers** | Azure App Services, Functions, Blob Storage, Azure SQL, Key Vault; AWS Lambda, API Gateway, S3, DynamoDB, Step Functions; Docker, Kubernetes, Terraform |
+| **Data & messaging** | SQL Server, Azure SQL, PostgreSQL, MongoDB, Cosmos DB, DynamoDB, Redis, Kafka, queues and event-based integration |
+| **Delivery & operations** | Azure DevOps, GitHub Actions, Jenkins, GitLab CI, CI/CD, Sonar, Datadog, Splunk, CloudWatch, Jasmine and Karma |
+| **Security** | OAuth 2.0, OpenID Connect, RBAC, authentication and authorization, secure API design, encryption and cloud security |
+| **AI engineering** | LLM integration, OpenAI APIs, Claude-assisted development, RAG, prompt engineering, AI agents, MCP, GitHub Copilot and AI-assisted engineering workflows |
+
+---
+
+## 🚀 Featured Engineering Work
+
+These are working automations in this public repository. Planned product concepts are listed separately and are not presented as completed projects.
+
+
+
+[![TargetShine health monitor workflow](https://github.com/TechCruncher007/TechCruncher007/actions/workflows/running.yml/badge.svg)](https://github.com/TechCruncher007/TechCruncher007/actions/workflows/running.yml)
+[View workflow source](https://github.com/TechCruncher007/TechCruncher007/blob/main/.github/workflows/running.yml)
+
+### GitHub Profile Statistics Pipeline
+
+Generates the profile statistics and top-language SVG cards daily and on updates to `main`, then publishes refreshed cards to the repository.
+
+[![Profile statistics workflow](https://github.com/TechCruncher007/TechCruncher007/actions/workflows/main.yml/badge.svg)](https://github.com/TechCruncher007/TechCruncher007/actions/workflows/main.yml)
+[View workflow source](https://github.com/TechCruncher007/TechCruncher007/blob/main/.github/workflows/main.yml)
+
+<details>
+  <summary><strong>📌 Portfolio concepts under consideration (not yet published)</strong></summary>
+
+- **Enterprise Architecture Starter Kit:** .NET, Clean Architecture, DDD and API design.
+- **AI Resume Intelligence:** LLM integration, responsible data handling and a Next.js experience.
+- **Cloud-Native Microservices:** .NET services, Docker, Kubernetes and automated delivery.
+- **AI Knowledge Assistant:** RAG, grounded responses, MCP and AI agents.
+- **Market Intelligence Analyzer:** Financial data integrations, analytics and dashboards.
+
+These are roadmap ideas only. Repository links and implementation claims will be added when working projects are published.
+
+</details>
+
+---
+
 ## 🚀 TargetShine Technology
 
 <div align="center">
 
-### Turning Ideas Into Intelligent Digital Experiences
+### Founder & Technology Lead
 
-Software Engineering | Cloud Solutions | AI Innovation
+**Engineering ideas into intelligent digital experiences.**
 
-**TargetShine Technology** is my technology venture focused on software engineering, cloud solutions and AI-enabled digital experiences.
+I founded **TargetShine Technology** to bring together enterprise software engineering, cloud and AI solutions, and career-focused digital products. My goal is to build an engineering-led technology brand where practical architecture and useful products meet.
 
 <a href="https://targetshine.com">
   <img src="https://img.shields.io/badge/EXPLORE_TARGETSHINE-0AA8A7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Explore TargetShine">
@@ -182,90 +247,26 @@ Software Engineering | Cloud Solutions | AI Innovation
 
 </div>
 
-### What I can help build
+### TargetShine areas of focus
 
 | Practice | Focus areas |
 |---|---|
-| **Enterprise Software Engineering** | Custom business applications, enterprise APIs, integrations and platform development |
-| **Solution Architecture & Modernisation** | Architecture assessments, system design, application modernisation and technical roadmaps |
-| **Full-Stack Product Development** | Web applications and digital products using .NET, Angular, React, Node.js and Next.js |
-| **Cloud & DevOps Engineering** | Azure and AWS solutions, containerisation, Kubernetes, CI/CD and deployment automation |
-| **AI & Generative AI** | LLM integration, retrieval-augmented generation (RAG), AI assistants and agentic workflows |
-| **Technical Advisory** | Architecture reviews, engineering guidance, technology evaluation and delivery planning |
+| **TargetShine Engineering** | Enterprise applications, solution architecture, APIs, integrations, cloud platforms and modernisation |
+| **TargetShine AI** | Generative AI, LLM integration, RAG, AI assistants, agentic workflows and automation |
+| **TargetShine Careers** | Resume assistance, LinkedIn optimization, career consultation and Resume Genie |
 
-*These are areas of focus and service capabilities; specific engagements, case studies and client outcomes will be added when approved and verifiable.*
+*These describe areas of focus and product direction. Project case studies and client outcomes will be added only when they are approved and verifiable.*
 
 ---
 
-## 🚀 Featured Engineering Projects
+## 🧭 Engineering Leadership
 
-The ideas below are **proposed portfolio concepts, not claims of completed or currently published products**. Repository links will be added when the projects are available.
-
-### 1. Enterprise Architecture Blueprint
-Reference patterns for enterprise architecture, microservices, API gateways and distributed systems.
-
-### 2. AI Resume Intelligence
-A proposed AI-assisted experience for resume analysis, optimization and career insights.
-
-### 3. Cloud-Native Application Platform
-A reference application platform exploring .NET, Docker, Kubernetes and Azure or AWS.
-
-### 4. AI Knowledge Assistant
-A knowledge-retrieval concept exploring RAG, language models and AI agents.
-
-### 5. Market Intelligence Platform
-A proposed platform for financial data integrations, analytics, dashboards and market insights.
-
----
-
-## 🧰 Skills & Technology
-
-### Languages
-![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=csharp&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=microsoftsqlserver&logoColor=white)
-
-### Microsoft & Backend
-![.NET](https://img.shields.io/badge/.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white)
-![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-512BD4?style=flat-square&logo=dotnet&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![REST API](https://img.shields.io/badge/REST_APIs-005571?style=flat-square)
-![Microservices](https://img.shields.io/badge/Microservices-0A8F8F?style=flat-square)
-
-### Frontend
-![Angular](https://img.shields.io/badge/Angular-DD0031?style=flat-square&logo=angular&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-
-### Cloud, DevOps & Platform
-![Microsoft Azure](https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
-![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-
-### Data, Messaging & Security
-![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
-![Apache Kafka](https://img.shields.io/badge/Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
-![OAuth2](https://img.shields.io/badge/OAuth_2.0-3C3C3D?style=flat-square)
-![OpenID Connect](https://img.shields.io/badge/OpenID_Connect-F78C40?style=flat-square)
-
-### AI & Emerging Technologies
-![Generative AI](https://img.shields.io/badge/Generative_AI-412991?style=flat-square)
-![LLMs](https://img.shields.io/badge/LLMs-0A8F8F?style=flat-square)
-![RAG](https://img.shields.io/badge/RAG-0A8F8F?style=flat-square)
-![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square)
-![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square)
-![MCP](https://img.shields.io/badge/Model_Context_Protocol-555555?style=flat-square)
+- Set architecture direction and guide technical decisions against product and business needs.
+- Establish engineering standards, code quality practices and pragmatic design reviews.
+- Mentor engineers and support team development through collaboration and knowledge sharing.
+- Partner across product, architecture and operations to plan and deliver complex work.
+- Lead application modernisation with attention to delivery risk, security and maintainability.
+- Improve production reliability through observability, incident analysis and continuous improvement.
 
 ---
 

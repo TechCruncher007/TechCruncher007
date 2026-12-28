@@ -2,8 +2,10 @@ name: TargetShine Website Health Monitor
 
 on:
   schedule:
-    # Run every 30 minutes
+    # Page, sitemap, robots, DNS and TCP checks.
     - cron: "17,47 * * * *"
+    # TLS and IP-family checks.
+    - cron: "0 */6 * * *"
 
   # Allow manual execution
   workflow_dispatch:
@@ -11,52 +13,323 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: targetshine-website-health
+  cancel-in-progress: true
+
 jobs:
   website-monitor:
     name: Check TargetShine Pages
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     strategy:
       fail-fast: false
       matrix:
         include:
           - name: TargetShine Homepage
-            url: https://www.targetshine.com/
+            url: https://targetshine.com/
+            expected_path: /
+            check_type: page
 
           - name: Resume Assistance
-            url: https://www.targetshine.com/resumeassistance
+            url: https://targetshine.com/resumeassistance
+            expected_path: /resumeassistance
+            check_type: page
 
           - name: LinkedIn Assistance
-            url: https://www.targetshine.com/linkedinassistance
+            url: https://targetshine.com/linkedinassistance
+            expected_path: /linkedinassistance
+            check_type: page
 
           - name: Career Consultation
-            url: https://www.targetshine.com/careerconsultation
+            url: https://targetshine.com/careerconsultation
+            expected_path: /careerconsultation
+            check_type: page
 
           - name: Resume Genie
-            url: https://www.targetshine.com/resume-genie
+            url: https://targetshine.com/resume-genie
+            expected_path: /resume-genie
+            check_type: page
 
           - name: TargetShine Webinar
-            url: https://www.targetshine.com/webinar/targetshine-2026
+            url: https://targetshine.com/webinar/targetshine-2026
+            expected_path: /webinar/targetshine-2026
+            check_type: page
+
+          - name: XML Sitemap
+            url: https://targetshine.com/sitemap.xml
+            expected_path: /sitemap.xml
+            check_type: sitemap
+
+          - name: Robots TXT
+            url: https://targetshine.com/robots.txt
+            expected_path: /robots.txt
+            check_type: robots
 
     steps:
       - name: Check ${{ matrix.name }}
         env:
           URL: ${{ matrix.url }}
+          PAGE_NAME: ${{ matrix.name }}
+          EXPECTED_PATH: ${{ matrix.expected_path }}
+          CHECK_TYPE: ${{ matrix.check_type }}
+        shell: bash
         run: |
-          echo "Checking: $URL"
+          set -euo pipefail
 
-          curl \
+          echo "Checking $PAGE_NAME: $URL"
+
+          curl_exit_code=0
+          curl_result=$(curl \
             --location \
-            --fail \
             --silent \
             --show-error \
             --output /dev/null \
-            --write-out "HTTP Status: %{http_code}\nResponse Time: %{time_total}s\nFinal URL: %{url_effective}\n" \
+            --write-out '%{http_code}\t%{time_total}\t%{url_effective}\t%{content_type}' \
+            --connect-timeout 10 \
             --max-time 30 \
-            --retry 2 \
+            --retry 3 \
             --retry-delay 5 \
-            --user-agent "TargetShine-Uptime-Monitor/1.0" \
-            "$URL"
+            --retry-max-time 75 \
+            --user-agent "TargetShine-Uptime-Monitor/2.0" \
+            "$URL") || curl_exit_code=$?
 
-          echo "Website check completed successfully."
+          report_failure() {
+            local reason=$1
+            echo "::error title=Website health check failed::$PAGE_NAME - $reason"
+            {
+              echo "### ❌ $PAGE_NAME"
+              echo "- Requested URL: $URL"
+              echo "- Result: $reason"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
+
+          if [[ "$curl_exit_code" -ne 0 ]]; then
+            report_failure "curl exited with code $curl_exit_code"
+          fi
+
+          IFS=$'\t' read -r http_status response_time final_url content_type <<< "$curl_result"
+          final_path=$(printf '%s' "$final_url" | sed -E 's#^https?://[^/]+##; s/[?#].*$//')
+          final_path=${final_path:-/}
+          final_path=${final_path%/}
+          [[ -n "$final_path" ]] || final_path=/
+
+          if [[ "$http_status" != "200" ]]; then
+            report_failure "expected HTTP 200, received $http_status"
+          fi
+
+          if [[ "$final_path" != "$EXPECTED_PATH" ]]; then
+            report_failure "redirected to unexpected path $final_path (expected $EXPECTED_PATH)"
+          fi
+
+          case "$CHECK_TYPE" in
+            page)
+              [[ "${content_type,,}" == text/html* ]] ||
+                report_failure "expected an HTML page, received $content_type"
+              ;;
+            sitemap)
+              [[ "${content_type,,}" == application/xml* || "${content_type,,}" == text/xml* ]] ||
+                report_failure "expected XML, received $content_type"
+              ;;
+            robots)
+              [[ "${content_type,,}" == text/plain* ]] ||
+                report_failure "expected plain text, received $content_type"
+              ;;
+            *)
+              report_failure "unsupported check type $CHECK_TYPE"
+              ;;
+          esac
+
+          echo "HTTP Status: $http_status"
+          echo "Response Time: ${response_time}s"
+          echo "Final URL: $final_url"
+          echo "Content-Type: $content_type"
+
+          {
+            echo "### ✅ $PAGE_NAME"
+            echo "- URL: $final_url"
+            echo "- HTTP status: $http_status"
+            echo "- Response time: ${response_time}s"
+            echo "- Content type: $content_type"
+            echo "- Result: healthy"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  network-connectivity:
+    name: DNS and HTTPS connectivity
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Resolve IPv4 and IPv6 addresses
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          ipv4_records=$(getent ahostsv4 targetshine.com 2>/dev/null | awk '{print $1}' | sort -u) || ipv4_records=""
+          if [[ -z "$ipv4_records" ]]; then
+            echo "::error title=DNS resolution failed::No IPv4 records found for targetshine.com"
+            {
+              echo "### ❌ DNS resolution"
+              echo "- No IPv4 records found for targetshine.com"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+          ipv6_records=$(getent ahostsv6 targetshine.com 2>/dev/null | awk '$1 !~ /^::ffff:/ {print $1}' | sort -u) || ipv6_records=""
+          if [[ -z "$ipv6_records" ]]; then
+            echo "::warning::No IPv6 AAAA record found for targetshine.com"
+          fi
+
+          {
+            echo "### DNS resolution"
+            echo "- IPv4 records:"
+            printf '%s\n' "$ipv4_records" | sed 's/^/- /'
+            if [[ -n "$ipv6_records" ]]; then
+              echo "- IPv6 records:"
+              printf '%s\n' "$ipv6_records" | sed 's/^/  - /'
+            else
+              echo "- IPv6: no AAAA record (warning)"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check TCP port 443
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if ! timeout 10 bash -c 'cat < /dev/null > /dev/tcp/targetshine.com/443'; then
+            echo "::error title=TCP connectivity failed::Could not connect to targetshine.com on port 443"
+            {
+              echo "### ❌ TCP 443"
+              echo "- Could not connect to targetshine.com on port 443"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+          echo "TCP 443 connectivity successful"
+          {
+            echo "### ✅ TCP 443"
+            echo "- HTTPS port is reachable"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  network-deep-checks:
+    name: TLS, IPv4 and IPv6 checks
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '0 */6 * * *' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Verify TLS certificate and expiry
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if ! certificate_info=$(timeout 20 bash -o pipefail -c \
+            'openssl s_client -connect targetshine.com:443 -servername targetshine.com -verify_return_error -showcerts </dev/null 2>/dev/null | openssl x509 -noout -enddate -checkend 1209600'); then
+            echo "::error title=TLS validation failed::Certificate validation failed or the certificate expires within 14 days"
+            {
+              echo "### ❌ TLS certificate"
+              echo "- Validation failed or the certificate expires within 14 days"
+              echo "- Certificate details: ${certificate_info:-unavailable}"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+          echo "TLS certificate is valid for at least 14 days: $certificate_info"
+          {
+            echo "### ✅ TLS certificate"
+            echo "- $certificate_info"
+            echo "- Certificate is valid for at least 14 days"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check IPv4 HTTPS access
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          curl_exit_code=0
+          curl_result=$(curl \
+            --ipv4 \
+            --location \
+            --silent \
+            --show-error \
+            --output /dev/null \
+            --write-out '%{http_code}\t%{time_total}\t%{url_effective}' \
+            --connect-timeout 10 \
+            --max-time 30 \
+            --retry 1 \
+            --retry-delay 2 \
+            'https://targetshine.com/') || curl_exit_code=$?
+
+          if [[ "$curl_exit_code" -ne 0 ]]; then
+            echo "::error title=IPv4 check failed::curl exited with code $curl_exit_code"
+            {
+              echo "### ❌ IPv4 HTTPS"
+              echo "- curl exited with code $curl_exit_code"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+          IFS=$'\t' read -r http_status response_time final_url <<< "$curl_result"
+          if [[ "$http_status" != "200" ]]; then
+            echo "::error title=IPv4 check failed::Expected HTTP 200, received $http_status"
+            {
+              echo "### ❌ IPv4 HTTPS"
+              echo "- Expected HTTP 200, received $http_status"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+          echo "IPv4 HTTPS returned HTTP $http_status in ${response_time}s"
+          {
+            echo "### ✅ IPv4 HTTPS"
+            echo "- HTTP status: $http_status"
+            echo "- Response time: ${response_time}s"
+            echo "- Final URL: $final_url"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check IPv6 HTTPS access
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          curl_exit_code=0
+          curl_result=$(curl \
+            --ipv6 \
+            --location \
+            --silent \
+            --show-error \
+            --output /dev/null \
+            --write-out '%{http_code}\t%{time_total}\t%{url_effective}' \
+            --connect-timeout 10 \
+            --max-time 30 \
+            'https://targetshine.com/') || curl_exit_code=$?
+
+          if [[ "$curl_exit_code" -ne 0 ]]; then
+            echo "::warning::IPv6 HTTPS access is unavailable (curl exit code $curl_exit_code)"
+            {
+              echo "### ⚠️ IPv6 HTTPS"
+              echo "- IPv6 access unavailable (curl exit code $curl_exit_code)"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          IFS=$'\t' read -r http_status response_time final_url <<< "$curl_result"
+          if [[ "$http_status" != "200" ]]; then
+            echo "::error title=IPv6 HTTP check failed::Expected HTTP 200, received $http_status"
+            {
+              echo "### ❌ IPv6 HTTPS"
+              echo "- Expected HTTP 200, received $http_status"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+          echo "IPv6 HTTPS returned HTTP $http_status in ${response_time}s"
+          {
+            echo "### ✅ IPv6 HTTPS"
+            echo "- HTTP status: $http_status"
+            echo "- Response time: ${response_time}s"
+            echo "- Final URL: $final_url"
+          } >> "$GITHUB_STEP_SUMMARY"
