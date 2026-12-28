@@ -192,7 +192,9 @@ My background spans **financial services and banking, wealth and investment mana
 
 These are working automations in this public repository. Planned product concepts are listed separately and are not presented as completed projects.
 
+The website monitor checks seven first-party pages, including `/apply`, along with the sitemap and robots file; DNS/TCP checks run every 30 minutes and TLS/IP-family checks every six hours.
 
+[TargetShine Website Health Monitor status](https://github.com/TechCruncher007/TechCruncher007/actions/workflows/running.yml)
 
 [![TargetShine health monitor workflow](https://github.com/TechCruncher007/TechCruncher007/actions/workflows/running.yml/badge.svg)](https://github.com/TechCruncher007/TechCruncher007/actions/workflows/running.yml)
 [View workflow source](https://github.com/TechCruncher007/TechCruncher007/blob/main/.github/workflows/running.yml)

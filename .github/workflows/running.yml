@@ -52,6 +52,11 @@ jobs:
             expected_path: /resume-genie
             check_type: page
 
+          - name: Apply
+            url: https://targetshine.com/apply
+            expected_path: /apply
+            check_type: page
+
           - name: TargetShine Webinar
             url: https://targetshine.com/webinar/targetshine-2026
             expected_path: /webinar/targetshine-2026
